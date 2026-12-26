@@ -25,14 +25,14 @@
   --color-accent-soft-border: #A5F3FC;
   --color-accent-soft-text: #155E75;
 
-  /* Superficies celestes para encabezado y pie de página */
-  --color-header-bg: rgba(186, 230, 253, 0.96);
-  --color-header-surface: #BAE6FD;
-  --color-header-border: #7DD3FC;
-  --color-nav-active: #083358;
-  --color-nav-active-line: #0369A1;
+  /* Superficies celestes para encabezado y pie de página (mismo color) */
   --color-footer-bg: #97C8E6;
   --color-footer-border: #6FAED4;
+  --color-header-bg: var(--color-footer-bg);
+  --color-header-surface: var(--color-footer-bg);
+  --color-header-border: var(--color-footer-border);
+  --color-nav-active: #083358;
+  --color-nav-active-line: #0369A1;
 
   /* Estados semánticos */
   --color-info-bg: #F0F9FF;
@@ -64,7 +64,7 @@
 
   /* Espaciado y contenedor */
   --container-max: 1120px;
-  --header-height: 4.5rem;
+  --header-height: 4.85rem;
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
   --radius-lg: 0.875rem;
@@ -92,6 +92,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -105,6 +106,8 @@ body {
   display: flex;
   flex-direction: column;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  overflow-wrap: break-word;
 }
 
 main {
@@ -163,6 +166,7 @@ code {
   padding: 0.15em 0.4em;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
 }
 
 :focus-visible {
@@ -208,7 +212,7 @@ code {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1rem;
 }
 
 .seccion {
@@ -270,6 +274,17 @@ code {
   gap: 1.5rem;
 }
 
+.grid > *,
+.hero__grid > *,
+.galeria-clinica > *,
+.modulo-card > *,
+.cta-bloque > *,
+.contacto-grid > *,
+.footer-grid > *,
+.aviso > * {
+  min-width: 0;
+}
+
 .grid--3 {
   grid-template-columns: 1fr;
 }
@@ -287,16 +302,17 @@ code {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.7rem 1.25rem;
+  max-width: 100%;
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   text-decoration: none;
+  text-align: center;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   cursor: pointer;
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
-  white-space: nowrap;
 }
 
 .btn--primary {
@@ -351,8 +367,6 @@ code {
   top: 0;
   z-index: 100;
   background-color: var(--color-header-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-header-border);
 }
 
@@ -360,19 +374,18 @@ code {
   min-height: var(--header-height);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  position: relative;
+  justify-content: flex-start;
+  gap: 0.75rem;
 }
 
 /* Marca / logotipo */
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.7rem;
   text-decoration: none;
   color: var(--color-text);
-  flex-shrink: 0;
+  min-width: 0;
 }
 
 .marca:hover {
@@ -385,55 +398,64 @@ code {
   flex-shrink: 0;
 }
 
+.site-header .marca__icono {
+  width: 2.35rem;
+  height: 2.35rem;
+}
+
 .marca__texto {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  min-width: 0;
 }
 
 .marca__nombre {
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--color-text);
 }
 
+.site-header .marca__nombre {
+  font-size: clamp(1.02rem, 4.8vw, 1.15rem);
+}
+
 .marca__lema {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 500;
   color: var(--color-text-muted);
   letter-spacing: 0.01em;
 }
 
-/* Contenedor de acciones derechas (móvil: selector + hamburguesa) */
-.header-acciones {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.site-header .marca__lema {
+  font-size: 0.78rem;
+  color: #1E293B;
 }
 
-/* Botón menú móvil */
+/* Botón menú móvil (ubicado a la izquierda en celulares, mismo fondo que cabecera) */
 .menu-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 2.6rem;
   padding: 0;
-  background-color: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--color-header-border);
+  background-color: var(--color-header-bg);
+  border: 1px solid rgba(8, 51, 88, 0.25);
   border-radius: var(--radius-sm);
   color: var(--color-text);
   cursor: pointer;
 }
 
 .menu-toggle:hover {
-  background-color: var(--color-surface);
+  background-color: rgba(3, 105, 161, 0.12);
 }
 
 .menu-toggle svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .menu-toggle[aria-expanded="true"] .icono-abrir {
@@ -444,17 +466,18 @@ code {
   display: none;
 }
 
-/* Navegación principal (colapsable en móvil) */
+/* Navegación principal (desplegable a ancho completo en móvil) */
 .nav-principal {
   display: none;
   position: absolute;
   top: 100%;
-  left: -1.25rem;
-  right: -1.25rem;
-  background-color: var(--color-header-surface);
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-color: var(--color-header-bg);
   border-bottom: 1px solid var(--color-header-border);
   box-shadow: var(--shadow-md);
-  padding: 0.75rem 1.25rem 1.25rem;
+  padding: 0.75rem 1rem 1.25rem;
 }
 
 .nav-principal.abierto {
@@ -482,75 +505,14 @@ code {
 }
 
 .nav-enlace:hover {
-  background-color: rgba(3, 105, 161, 0.12);
-  color: var(--color-nav-active);
+  background-color: rgba(8, 51, 88, 0.2);
+  color: #05223B;
 }
 
 .nav-enlace[aria-current="page"] {
   color: var(--color-nav-active);
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.55);
   font-weight: 800;
-}
-
-/* Selector de idioma discreto (ES | PT | EN) */
-.selector-idioma {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.15rem;
-  padding: 0.2rem 0.35rem;
-  border: 1px solid var(--color-header-border);
-  border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.85);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
-.selector-idioma__btn {
-  border: 0;
-  background: transparent;
-  color: var(--color-text-muted);
-  font: inherit;
-  padding: 0.2rem 0.42rem;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.selector-idioma__btn:hover {
-  color: var(--color-text);
-  background-color: var(--color-surface-alt);
-}
-
-.selector-idioma__btn[aria-pressed="true"] {
-  background-color: var(--color-accent-soft);
-  color: var(--color-accent-soft-text);
-}
-
-.selector-idioma__sep {
-  color: var(--color-border-strong);
-  user-select: none;
-  font-weight: 400;
-}
-
-.idioma-aviso {
-  position: fixed;
-  bottom: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 200;
-  max-width: calc(100vw - 2rem);
-  padding: 0.65rem 1.1rem;
-  background-color: var(--color-text);
-  color: #FFFFFF;
-  font-size: var(--text-sm);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-md);
-  text-align: center;
-}
-
-.idioma-aviso[hidden] {
-  display: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -734,6 +696,8 @@ code {
   font-weight: 600;
   text-decoration: none;
   color: var(--color-accent);
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 .card__enlace:hover {
@@ -1085,10 +1049,6 @@ code {
 /* --------------------------------------------------------------------------
    11. Pie de página
    -------------------------------------------------------------------------- */
-.site-header .marca__lema {
-  color: var(--color-text-secondary);
-}
-
 .site-footer {
   background-color: var(--color-footer-bg);
   border-top: 1px solid var(--color-footer-border);
@@ -1191,6 +1151,23 @@ code {
   }
 
   /* Navegación de escritorio en línea */
+  .header-inner {
+    justify-content: space-between;
+  }
+
+  .site-header .marca__icono {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .site-header .marca__nombre {
+    font-size: 1.2rem;
+  }
+
+  .site-header .marca__lema {
+    font-size: 0.82rem;
+  }
+
   .menu-toggle {
     display: none;
   }
@@ -1198,12 +1175,12 @@ code {
   .nav-principal {
     display: block;
     position: static;
+    width: auto;
     background: transparent;
     border: 0;
     box-shadow: none;
     padding: 0;
     margin-left: auto;
-    margin-right: 0.75rem;
   }
 
   .nav-lista {

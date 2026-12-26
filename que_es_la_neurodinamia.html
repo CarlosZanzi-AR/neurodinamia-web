@@ -24,8 +24,20 @@
   <!-- Encabezado principal -->
   <header class="site-header">
     <div class="contenedor header-inner">
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú de navegación">
+        <svg class="icono-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+        <svg class="icono-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+
       <a href="./index.html" class="marca" aria-label="Neurodinamia y Movilización Neural — Ir a inicio">
-        <img src="./img/favicon.svg" alt="" class="marca__icono" width="32" height="32">
+        <img src="./img/favicon.svg" alt="" class="marca__icono" width="40" height="40">
         <span class="marca__texto">
           <span class="marca__nombre">Neurodinamia.com.ar</span>
           <span class="marca__lema">Evidencia y práctica</span>
@@ -40,28 +52,6 @@
           <li><a href="./acerca.html" class="nav-enlace">Acerca</a></li>
         </ul>
       </nav>
-
-      <div class="header-acciones">
-        <div class="selector-idioma" role="group" aria-label="Selector de idioma">
-          <button type="button" class="selector-idioma__btn" data-lang="es" aria-pressed="true" title="Español (activo)">ES</button>
-          <span class="selector-idioma__sep" aria-hidden="true">|</span>
-          <button type="button" class="selector-idioma__btn" data-lang="pt" aria-pressed="false" title="Português (próximamente)">PT</button>
-          <span class="selector-idioma__sep" aria-hidden="true">|</span>
-          <button type="button" class="selector-idioma__btn" data-lang="en" aria-pressed="false" title="English (próximamente)">EN</button>
-        </div>
-
-        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú de navegación">
-          <svg class="icono-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"/>
-            <line x1="4" y1="12" x2="20" y2="12"/>
-            <line x1="4" y1="17" x2="20" y2="17"/>
-          </svg>
-          <svg class="icono-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18"/>
-            <line x1="18" y1="6" x2="6" y2="18"/>
-          </svg>
-        </button>
-      </div>
     </div>
   </header>
 
@@ -180,7 +170,7 @@
           <div>
             <p class="aviso__titulo">Enfoque educativo para profesionales</p>
             <p>
-              Esta página sintetiza conceptos introductorios de divulgación científica. Si buscas profundizar paso a paso en anatomía, fisiopatología, diagnóstico y progresión terapéutica, revisa los cinco módulos del <a href="./curso.html">curso online práctico</a>.
+              Esta página sintetiza conceptos introductorios de fundamentación científica. Si buscas profundizar paso a paso en anatomía, fisiopatología, diagnóstico y progresión terapéutica, revisa los cinco módulos del <a href="./curso.html">curso online práctico</a>.
             </p>
           </div>
         </div>
@@ -200,7 +190,7 @@
           </span>
         </a>
         <p class="footer-desc">
-          Proyecto divulgativo y educativo dirigido a fisioterapeutas y kinesiólogos. Material informativo que no reemplaza la evaluación ni el juicio clínico individual.
+          Proyecto científico y educativo dirigido a fisioterapeutas y kinesiólogos. Material informativo que no reemplaza la evaluación ni el juicio clínico individual.
         </p>
       </div>
 

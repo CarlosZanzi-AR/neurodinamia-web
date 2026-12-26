@@ -7,8 +7,8 @@
   </g>
   <path d="M120 430C340 430 390 210 620 210C850 210 900 430 1080 430" stroke="#0E7490" stroke-width="6" stroke-opacity="0.16" stroke-linecap="round"/>
   <circle cx="620" cy="210" r="14" fill="#0E7490" fill-opacity="0.22"/>
-  <rect x="100" y="180" width="290" height="44" rx="22" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="2"/>
-  <text x="245" y="209" fill="#155E75" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" text-anchor="middle">DIVULGACIÓN CIENTÍFICA</text>
+  <rect x="100" y="180" width="340" height="44" rx="22" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="2"/>
+  <text x="270" y="209" fill="#155E75" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" text-anchor="middle">FUNDAMENTACIÓN CIENTÍFICA</text>
   <text x="100" y="300" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800">Neurodinamia y</text>
   <text x="100" y="382" fill="#0E7490" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800">Movilización Neural</text>
   <text x="100" y="454" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="28">Evidencia científica y aplicación clínica para fisioterapeutas y kinesiólogos</text>

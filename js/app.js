@@ -85,54 +85,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     Selector de idioma (estructura preparada para ES | PT | EN)
-     ------------------------------------------------------------------------ */
-  function inicializarSelectorIdioma() {
-    var botones = document.querySelectorAll('[data-lang]');
-    if (!botones.length) return;
-
-    var aviso = crearElemento('div', {
-      className: 'idioma-aviso',
-      attrs: {
-        role: 'status',
-        'aria-live': 'polite',
-        hidden: ''
-      }
-    });
-    document.body.appendChild(aviso);
-
-    var temporizador = null;
-    var nombres = {
-      es: 'Español',
-      pt: 'Português',
-      en: 'English'
-    };
-
-    function mostrarAviso(mensaje) {
-      aviso.textContent = mensaje;
-      aviso.removeAttribute('hidden');
-      if (temporizador) window.clearTimeout(temporizador);
-      temporizador = window.setTimeout(function () {
-        aviso.setAttribute('hidden', '');
-      }, 3600);
-    }
-
-    botones.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var lang = btn.getAttribute('data-lang');
-        if (lang === 'es') {
-          mostrarAviso('Estás visualizando el sitio en español.');
-          return;
-        }
-        mostrarAviso(
-          'Versión en ' + (nombres[lang] || lang.toUpperCase()) +
-          ' en preparación. Actualmente todo el contenido está disponible en español.'
-        );
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
      Acordeón FAQ accesible en curso.html
      ------------------------------------------------------------------------ */
   function inicializarAcordeon() {
@@ -231,7 +183,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     inicializarAnioFooter();
     inicializarMenuMovil();
-    inicializarSelectorIdioma();
     inicializarAcordeon();
     inicializarFormularioListaEspera();
   });
